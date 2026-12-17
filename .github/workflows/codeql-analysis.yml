@@ -14,6 +14,13 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    # CodeQL uploads its results to code scanning, which needs these scopes
+    # (actions: read is needed in a private repository). Only this job has them.
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
