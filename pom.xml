@@ -4,10 +4,10 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.sygna</groupId>
     <artifactId>sygna-bridge-util-j</artifactId>
-    <version>2.0.5</version>
+    <version>2.0.6</version>
     <name>sygna-bridge-util-j</name>
     <description>This sygna-bridge-util-j library is a Java version of Sygna Bridge SDK</description>
-    <url>https://github.com/CoolBitX-Technology/sygna-bridge-util-j</url>
+    <url>https://github.com/sygnaio/sygna-bridge-util-j</url>
     <licenses>
         <license>
             <name>The MIT License</name>
@@ -17,9 +17,9 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:https://github.com/CoolBitX-Technology/sygna-bridge-util-j.git</connection>
-        <developerConnection>scm:git:https://github.com/CoolBitX-Technology/sygna-bridge-util-j.git</developerConnection>
-        <url>https://github.com/CoolBitX-Technology/sygna-bridge-util-j/tree/master</url>
+        <connection>scm:git:https://github.com/sygnaio/sygna-bridge-util-j.git</connection>
+        <developerConnection>scm:git:https://github.com/sygnaio/sygna-bridge-util-j.git</developerConnection>
+        <url>https://github.com/sygnaio/sygna-bridge-util-j/tree/master</url>
     </scm>
     
     <developers>
@@ -55,16 +55,15 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Nexus Staging Plugin -->
             <plugin>
-                <groupId>org.sonatype.plugins</groupId>
-                <artifactId>nexus-staging-maven-plugin</artifactId>
-                <version>1.6.8</version>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.4.0</version>
                 <extensions>true</extensions>
                 <configuration>
-                    <serverId>ossrh</serverId>
-                    <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-                    <autoReleaseAfterClose>false</autoReleaseAfterClose>
+                    <publishingServerId>central</publishingServerId>
+                    <tokenAuth>true</tokenAuth>
+                    <autoPublish>true</autoPublish>
                 </configuration>
             </plugin>
         </plugins>
@@ -144,8 +143,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>1.6</version>
-                        <executions>
+                        <version>3.2.4</version> <executions>
                             <execution>
                                 <id>sign-artifacts</id>
                                 <phase>verify</phase>
@@ -153,7 +151,6 @@
                                     <goal>sign</goal>
                                 </goals>
                                 <configuration>
-                                    <!-- Prevent `gpg` from using pinentry programs -->
                                     <gpgArguments>
                                         <arg>--pinentry-mode</arg>
                                         <arg>loopback</arg>
@@ -167,12 +164,5 @@
         </profile>
     </profiles>
 
-    <distributionManagement>
-        <!-- Central Repository -->
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-    </distributionManagement>
 
 </project>

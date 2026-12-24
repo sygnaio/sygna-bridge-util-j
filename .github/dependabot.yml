@@ -9,4 +9,5 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    target-branch: "dev"
+    # `dev` is behind `master` here and the workflows live on `master`
+    target-branch: "master"
