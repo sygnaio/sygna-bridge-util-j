@@ -5,3 +5,9 @@ updates:
     schedule:
       interval: "monthly"
     target-branch: "dev"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # `dev` is behind `master` here and the workflows live on `master`
+    target-branch: "master"
